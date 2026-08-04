@@ -33,6 +33,8 @@ trap 'rm -f "$body_file"' EXIT
 cat >"$body_file" <<EOF
 ## ${briefing_date} 금융 브리핑
 
+$(python -m scripts.render_exchange_rate --date "$briefing_date")
+
 ### 시장 요약
 - [ ] 국내 증시
 - [ ] 미국 증시
